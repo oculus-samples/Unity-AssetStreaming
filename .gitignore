@@ -81,3 +81,6 @@ crashlytics-build.properties
 # Meta XR Immersive Debugger DevAgent settings (machine-specific: local IP and access token)
 /[Aa]ssets/[Rr]esources/DevAgentSettings.asset
 /[Aa]ssets/[Rr]esources/DevAgentSettings.asset.meta
+
+# Machine-local Unity Pipeline settings
+/ProjectSettings/Packages/com.unity.pipeline/

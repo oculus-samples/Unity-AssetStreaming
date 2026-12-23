@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 12/23/2026
+### Update
+- Update Meta XR Core and Platform SDKs to 210.0.0.
+- Update Unity Pipeline to 1.0.1 and pin Meta Tutorial Framework to 1.0.7.
+- Update the SDK dependency documentation and the in-Editor Welcome page.
+- Bump the app version to 1.3.
+
 ## 12/18/2026
 ### Update
 - Migrate the showcase to Universal Render Pipeline 17.3.0 with Forward rendering and Render Graph.

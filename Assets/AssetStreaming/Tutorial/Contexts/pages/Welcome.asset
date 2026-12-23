@@ -41,7 +41,7 @@ MonoBehaviour:
     plugins and software:\n\n- <a href=\"https://unity.com/download\">Unity</a> 6000.3.13f1
     or newer.\n- Unity Addressables 2.9.1.\n- Universal Render Pipeline 17.3.0.\n-
     <a href=\"https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845\">Meta
-    XR SDK</a>:\n   - Meta XR Core SDK 207.0.1\n   - Meta XR Platform SDK 207.0.0\n-
+    XR SDK</a>:\n   - Meta XR Core SDK 210.0.0\n   - Meta XR Platform SDK 210.0.0\n-
     <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started/\">Meta
     XR Simulator</a> (optional, for testing without a headset). It is now a standalone
     application, so no Unity package is required.\n- <a href=\"https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017\">Mesh

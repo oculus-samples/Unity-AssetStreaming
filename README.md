@@ -41,8 +41,8 @@ This project uses the following plugins and software:
 - Unity Addressables 2.9.1.
 - Universal Render Pipeline 17.3.0.
 - [Meta XR SDK](https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845):
-   - Meta XR Core SDK 207.0.1
-   - Meta XR Platform SDK 207.0.0
+   - Meta XR Core SDK 210.0.0
+   - Meta XR Platform SDK 210.0.0
 - [Meta XR Simulator](https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started/) (optional, for testing without a headset). It is now a standalone application, so no Unity package is required.
 - [Mesh Baker](https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017) (recommended for LOD generation; not included due to licensing).
 
@@ -74,7 +74,9 @@ More information is available in the project documentation:
 
 ## License
 
-The majority of AssetStreaming is licensed under the [MIT LICENSE](./LICENSE). However, the files listed below are licensed under their respective terms:
+The majority of AssetStreaming is licensed under the [MIT LICENSE](./LICENSE). See each Meta XR SDK package's `LICENSE.md` for the [Oculus SDK License Agreement](https://developers.meta.com/horizon/licenses/oculussdk/). The files listed below have their own license notices:
+
+- [Oculus Sample Framework](./Assets/OculusSamples/SampleFramework/license.txt).
 
 - [TextMeshPro](./Assets/TextMesh Pro) - [Unity Companion License](https://unity.com/legal/licenses/unity-companion-license).
 - [Demo Assets](./Assets/DemoAssets/) - [Meta Platforms Technologies Examples License](./Assets/DemoAssets/LICENSE.txt).

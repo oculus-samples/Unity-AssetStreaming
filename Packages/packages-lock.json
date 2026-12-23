@@ -1,14 +1,14 @@
 {
   "dependencies": {
     "com.meta.tutorial.framework": {
-      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework",
+      "version": "https://github.com/meta-quest/Unity-UtilityPackages.git?path=com.meta.tutorial.framework#com.meta.tutorial.framework-1.0.7",
       "depth": 0,
       "source": "git",
       "dependencies": {},
-      "hash": "85e9c82b403d2f0f0cdb2e454ae0ffd4c08de05b"
+      "hash": "bb8a79a76d17c3036d50ca2e040cb26292433223"
     },
     "com.meta.xr.sdk.core": {
-      "version": "207.0.1",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -23,7 +23,7 @@
       "url": "https://packages.unity.com"
     },
     "com.meta.xr.sdk.platform": {
-      "version": "207.0.0",
+      "version": "210.0.0",
       "depth": 0,
       "source": "registry",
       "dependencies": {
@@ -144,7 +144,7 @@
       "url": "https://packages.unity.com"
     },
     "com.unity.pipeline": {
-      "version": "0.8.0-exp.1",
+      "version": "1.0.1",
       "depth": 0,
       "source": "registry",
       "dependencies": {
