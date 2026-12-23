@@ -1,6 +1,14 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 10/16/2026
+### Update
+Update to Unity 6000.3.13f1
+Update to Meta XR SDKs 207 (Core 207.0.1, Platform 207.0.0)
+Remove the deprecated Meta XR Simulator package (use the standalone Meta XR Simulator)
+Update AppVersion to 1.2
+Enable Touch controller profiles for desktop (Meta XR Simulator)
+
 ## 01/23/2025
 ### Update
 Update to Unity 6000.0.59f2

@@ -43,7 +43,7 @@ public class LocomotionController : MonoBehaviour
         //Assert.IsNotNull(PlayerController);
         if(CameraRig == null)
         {
-            CameraRig = FindObjectOfType<OVRCameraRig>();
+            CameraRig = FindFirstObjectByType<OVRCameraRig>();
         }
         Assert.IsNotNull(CameraRig);
 #if UNITY_EDITOR

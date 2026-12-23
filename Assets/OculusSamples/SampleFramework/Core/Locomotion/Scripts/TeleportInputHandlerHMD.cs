@@ -8,6 +8,7 @@ language governing permissions and limitations under the license.
 ************************************************************************************/
 
 using UnityEngine;
+using UnityEngine.EventSystems;
 using System.Collections;
 
 /// <summary>
@@ -38,6 +39,12 @@ public class TeleportInputHandlerHMD : TeleportInputHandler
 	public bool FastTeleport;
 
 	/// <summary>
+	/// Set when the aim button is pressed while the pointer is over UI, so that clicking UI (e.g. the debug menu)
+	/// doesn't also start a teleport. Cleared when the button is released.
+	/// </summary>
+	private bool _aimPressedOverUI;
+
+	/// <summary>
 	/// Based on the input mode, controller state, and current intention of the teleport controller, return the apparent intention of the user.
 	/// </summary>
 	/// <returns></returns>
@@ -46,6 +53,23 @@ public class TeleportInputHandlerHMD : TeleportInputHandler
 		if (!isActiveAndEnabled)
 		{
 			return global::LocomotionTeleport.TeleportIntentions.None;
+		}
+
+		if (LocomotionTeleport.CurrentIntention != global::LocomotionTeleport.TeleportIntentions.Aim &&
+			LocomotionTeleport.CurrentIntention != global::LocomotionTeleport.TeleportIntentions.PreTeleport)
+		{
+			if (OVRInput.GetDown(AimButton) && IsPointerOverUI())
+			{
+				_aimPressedOverUI = true;
+			}
+			if (_aimPressedOverUI)
+			{
+				if (!OVRInput.Get(AimButton))
+				{
+					_aimPressedOverUI = false;
+				}
+				return global::LocomotionTeleport.TeleportIntentions.None;
+			}
 		}
 
 		if (LocomotionTeleport.CurrentIntention == global::LocomotionTeleport.TeleportIntentions.Aim)
@@ -86,6 +110,27 @@ public class TeleportInputHandlerHMD : TeleportInputHandler
 		}
 
 		return LocomotionTeleport.TeleportIntentions.None;
+	}
+
+	/// <summary>
+	/// Returns true when the UI pointer (the debug menu laser) is over a UI element.
+	/// </summary>
+	private static bool IsPointerOverUI()
+	{
+		var eventSystem = EventSystem.current;
+		if (eventSystem == null)
+		{
+			return false;
+		}
+
+		// OVRInputModule keeps its ray pointer data separate from PointerInputModule, so IsPointerOverGameObject()
+		// doesn't see it. The module tells its cursor whenever the ray hits UI, so ask the laser pointer instead.
+		if (eventSystem.currentInputModule is OVRInputModule ovrInputModule && ovrInputModule.m_Cursor is LaserPointer laserPointer)
+		{
+			return laserPointer.IsHittingTarget;
+		}
+
+		return eventSystem.IsPointerOverGameObject();
 	}
 
 	public override void GetAimData(out Ray aimRay)

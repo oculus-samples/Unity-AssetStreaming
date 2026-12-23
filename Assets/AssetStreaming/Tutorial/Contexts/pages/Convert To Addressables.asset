@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: Convert To Addressables
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: Convert To Addressables
   m_hierarchyName: Convert To Addressables
   m_context: {fileID: 11400000, guid: 4f260c748af38f24cb5488a8bed2fa17, type: 2}
@@ -23,11 +23,12 @@ MonoBehaviour:
     how they improve [iteration time](https://developers.meta.com/horizon/documentation/unity/po-unity-iteration/).\n\nFor
     more information on Unity Addressables, refer to their [documentation](https://docs.unity3d.com/Packages/com.unity.addressables@1.18/manual/index.html).\n\n##
     Initial Non-Addressables Setup\n\nIn the project, each LOD (level of detail)
-    chunk is a scene added in the Build Settings, each with a scene index. The first
-    scene (0) loads at startup, while others load as needed.\n\n![image1](./Media/ConversionToAddressables/image1.png)\n\nIn
+    chunk is a scene added to the scene list in **File > Build Profiles**, each with
+    a scene index. The first scene (0) loads at startup, while others load as needed.\n\n![image1](./Media/ConversionToAddressables/image1.png)\n\nIn
     the main scene (named \"combined,\" at index 0), multiple gameObjects have the
     LODManager component. These components contain a list of nodes (LODTreeNode)
-    with data on what to load, including the scene index from the Build Settings.\n\n![image2](./Media/ConversionToAddressables/image2.png)\n\nThe
+    with data on what to load, including the scene index from the Build Profiles
+    scene list.\n\n![image2](./Media/ConversionToAddressables/image2.png)\n\nThe
     LODManager uses this information to load scenes asynchronously using `SceneManager.LoadSceneAsync`.\n\n```csharp\nSceneManager.LoadSceneAsync(ao.sceneIndex,
     LoadSceneMode.Additive);\n```\n\n## Updating to Addressables\n\n### How to Use
     Addressables\n\nAddressable assets can be referenced using the full address from
@@ -67,8 +68,8 @@ MonoBehaviour:
     now includes the reference:\n\n![image5](./Media/ConversionToAddressables/image5.png)\n\nThe
     scene is now addressable with a specific address, the scene GUID, which can be
     used to load the asset instead of using the AssetReference.\n\n![image6](./Media/ConversionToAddressables/image6.png)\n\nWhen
-    a scene is marked as addressable, it is automatically disabled in the Build Settings.
-    The build settings should now look like this:\n\n![image7](./Media/ConversionToAddressables/image7.png)\n\nAll
+    a scene is marked as addressable, it is automatically disabled in the Build Profiles
+    scene list. The scene list should now look like this:\n\n![image7](./Media/ConversionToAddressables/image7.png)\n\nAll
     runtime scenes are disabled to prevent them from being built with the executable.\n\n**Important**:
     Save the Scene\n\nSave the main scene (you might need to make a small change
     to mark it dirty or set it dirty from your update script) to save changes to

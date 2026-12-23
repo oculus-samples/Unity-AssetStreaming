@@ -55,6 +55,11 @@ public class LaserPointer : OVRCursor
     private bool _hitTarget;
     private LineRenderer lineRenderer;
 
+    /// <summary>
+    /// True while the pointer is active and its ray hits a UI target.
+    /// </summary>
+    public bool IsHittingTarget => isActiveAndEnabled && _hitTarget;
+
     private void Awake()
     {
         lineRenderer = GetComponent<LineRenderer>();

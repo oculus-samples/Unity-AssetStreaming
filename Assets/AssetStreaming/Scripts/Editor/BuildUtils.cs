@@ -57,8 +57,8 @@ public class BuildUtils
     }
 
     [MenuItem("AssetStreaming/Build Addressables and Apk", true)]
-    [MenuItem("AssetStreaming/Build Addressables", true)]
-    [MenuItem("AssetStreaming/Build Apk", true)]
+    [MenuItem("AssetStreaming/Build Addressables only", true)]
+    [MenuItem("AssetStreaming/Build Apk only", true)]
     public static bool MenuValidation()
     {
         return !Application.isPlaying;

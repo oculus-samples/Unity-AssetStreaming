@@ -21,8 +21,8 @@ public class HandedInputSelector : MonoBehaviour
 
     void Start()
     {
-        m_CameraRig = FindObjectOfType<OVRCameraRig>();
-        m_InputModule = FindObjectOfType<OVRInputModule>();
+        m_CameraRig = FindFirstObjectByType<OVRCameraRig>();
+        m_InputModule = FindFirstObjectByType<OVRInputModule>();
     }
 
     void Update()

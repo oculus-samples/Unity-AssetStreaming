@@ -11,92 +11,43 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4510294d23d964fe59443526f1ca7c4b, type: 3}
   m_Name: Welcome
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Meta.Tutorial.Framework.Editor::Meta.Tutorial.Framework.Hub.Pages.Markdown.MetaHubMarkdownPage
   m_displayName: Welcome
   m_hierarchyName: Welcome
   m_context: {fileID: 11400000, guid: 34a075b5ac8f7a94188fe854495cf390, type: 2}
   m_markdownFile: {fileID: 0}
   m_priority: 1001
-  m_overrideMarkdownText: '# AssetStreaming
-
-
-    AssetStreaming is a Unity project
+  m_overrideMarkdownText: "# AssetStreaming\n\nAssetStreaming is a Unity project
     that demonstrates efficient asset streaming techniques for open-world games.
-    It handles world loading without loading everything into memory at once.
-
-
-    This
+    It handles world loading without loading everything into memory at once.\n\nThis
     codebase serves as a reference and template for implementing asset streaming
-    in your projects. You can test it on the <a href="https://www.meta.com/en-gb/experiences/oculus-asset-streaming-for-unity/7325963400811201/">Meta
-    Store - AssetStreaming</a>.
-
-
-
-    ## Project Description
-
-
-    This project
-    showcases advanced asset streaming techniques, including world loading optimization
-    and memory management. It efficiently loads assets without overwhelming system
-    resources.
-
-
-    Built with the <a href="https://unity.com/">Unity engine</a>
-    and Unity''s Addressables system, the project demonstrates practical asset streaming
-    for open-world environments. It provides tools and methods for efficient resource
-    management.
-
-
-
-    ## Dependencies
-
-
-    This project uses the following plugins
-    and software:
-
-
-    - <a href="https://unity.com/download">Unity</a> 6000.0.59f2
-    or newer.
-
-    - Unity Addressables System.
-
-    - <a href="https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017">Mesh
-    Baker</a> (recommended for LOD generation; not included due to licensing).
-
-
-    Alternative
-    LOD solutions:
-
-    - Custom mesh optimization tools.
-
-    - Simplygon (commercial
-    license required).
-
-
-
-    ## Documentation
-
-
-    More information is available
-    in the project documentation:
-
-
-    - <a href="https://developers.meta.com/horizon/blog/now-available-guide-to-asset-streaming-in-open-world-games-/">Guide
-    to Asset Streaming in Open World Games</a>.
-
-    - <a href="https://developers.meta.com/horizon/documentation/unity/po-assetstreaming/">Asset
-    Streaming Documentation</a>.
-
-    - <a href="./ConversionToAddressables.md">Conversion
-    to Addressables</a>.
-
-
-
-    ## Changelog
-
-
-    See the <a href="./CHANGELOG.md">CHANGELOG</a>
-    file for information on changes made to this project.
-
-'
+    in your projects. You can test it on the <a href=\"https://www.meta.com/en-gb/experiences/oculus-asset-streaming-for-unity/7325963400811201/\">Meta
+    Store - AssetStreaming</a>.\n\n\n## Project Description\n\nThis project showcases
+    advanced asset streaming techniques, including world loading optimization and
+    memory management. It efficiently loads assets without overwhelming system resources.\n\nBuilt
+    with the <a href=\"https://unity.com/\">Unity engine</a> and Unity's Addressables
+    system, the project demonstrates practical asset streaming for open-world environments.
+    It provides tools and methods for efficient resource management.\n\n\n## Controls\n\n|
+    Input | Action |\n| --- | --- |\n| Y (left controller) | Open or close the debug
+    menu |\n| B (right controller) or Menu (left controller) | Switch locomotion
+    type: Teleport \u2192 Walk \u2192 Free |\n| A (right controller), Teleport mode
+    | Hold to aim, release to teleport |\n| A (right controller), pointing at the
+    debug menu | Click |\n| Left thumbstick | Move (Walk and Free modes), snap turn
+    45\xB0 (Teleport mode) |\n| Right thumbstick | Snap turn 45\xB0 |\n\nThe debug
+    menu lets you switch the locomotion type, toggle the LOD debug view (colors objects
+    by LOD level), toggle the benchmark (walks a fixed path), force a LOD level,
+    and freeze LOD levels.\n\n\n## Dependencies\n\nThis project uses the following
+    plugins and software:\n\n- <a href=\"https://unity.com/download\">Unity</a> 6000.3.13f1
+    or newer.\n- Unity Addressables System.\n- <a href=\"https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845\">Meta
+    XR SDK</a> v207 (Meta XR Core SDK and Meta XR Platform SDK).\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started/\">Meta
+    XR Simulator</a> (optional, for testing without a headset). It is now a standalone
+    application, so no Unity package is required.\n- <a href=\"https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017\">Mesh
+    Baker</a> (recommended for LOD generation; not included due to licensing).\n\nAlternative
+    LOD solutions:\n- Custom mesh optimization tools.\n- Simplygon (commercial license
+    required).\n\n\n## Documentation\n\nMore information is available in the project
+    documentation:\n\n- <a href=\"https://developers.meta.com/horizon/blog/now-available-guide-to-asset-streaming-in-open-world-games-/\">Guide
+    to Asset Streaming in Open World Games</a>.\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/po-assetstreaming/\">Asset
+    Streaming Documentation</a>.\n- <a href=\"./ConversionToAddressables.md\">Conversion
+    to Addressables</a>.\n\n\n## Changelog\n\nSee the <a href=\"./CHANGELOG.md\">CHANGELOG</a>
+    file for information on changes made to this project.\n"
   m_overrideMarkdownRoot: ./

@@ -12,22 +12,37 @@ Built with the [Unity engine](https://unity.com/) and Unity's Addressables syste
 
 ## How to Run the Project in Unity
 
-1. Use *Unity 6000.0.59f2* or newer.
+1. Use *Unity 6000.3.13f1* or newer.
 2. Load the [Assets/AssetStreaming/Scenes/Startup](Assets/AssetStreaming/Scenes/Startup.unity) scene.
 3. To build to a device, follow these steps:
    - Build the Addressables assets from Window->Asset Management->Addressables->Groups.
-   - Use Build Settings to build the APK.
-   - Alternatively, use the AssetStreaming menu for automated builds:
-     - **Build Addressables and APK**: Build both Addressables and APK.
-     - **Build Addressables**: Build only the Addressables.
-     - **Build APK**: Build only the APK (useful when only changing code).
+   - Use **File > Build Profiles** to build the APK.
+   - Alternatively, use the **AssetStreaming** menu for automated builds:
+     - **Build Addressables and Apk**: Build both Addressables and APK.
+     - **Build Addressables only**: Build only the Addressables.
+     - **Build Apk only**: Build only the APK (useful when only changing code).
+
+## Controls
+
+| Input | Action |
+| --- | --- |
+| Y (left controller) | Open or close the debug menu |
+| B (right controller) or Menu (left controller) | Switch locomotion type: Teleport → Walk → Free |
+| A (right controller), Teleport mode | Hold to aim, release to teleport |
+| A (right controller), pointing at the debug menu | Click |
+| Left thumbstick | Move (Walk and Free modes), snap turn 45° (Teleport mode) |
+| Right thumbstick | Snap turn 45° |
+
+The debug menu lets you switch the locomotion type, toggle the LOD debug view (colors objects by LOD level), toggle the benchmark (walks a fixed path), force a LOD level, and freeze LOD levels.
 
 ## Dependencies
 
 This project uses the following plugins and software:
 
-- [Unity](https://unity.com/download) 6000.0.59f2 or newer.
+- [Unity](https://unity.com/download) 6000.3.13f1 or newer.
 - Unity Addressables System.
+- [Meta XR SDK](https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845) v207 (Meta XR Core SDK and Meta XR Platform SDK).
+- [Meta XR Simulator](https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started/) (optional, for testing without a headset). It is now a standalone application, so no Unity package is required.
 - [Mesh Baker](https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017) (recommended for LOD generation; not included due to licensing).
 
 Alternative LOD solutions:

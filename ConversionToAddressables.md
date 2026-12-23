@@ -8,11 +8,11 @@ For more information on Unity Addressables, refer to their [documentation](https
 
 ## Initial Non-Addressables Setup
 
-In the project, each LOD (level of detail) chunk is a scene added in the Build Settings, each with a scene index. The first scene (0) loads at startup, while others load as needed.
+In the project, each LOD (level of detail) chunk is a scene added to the scene list in **File > Build Profiles**, each with a scene index. The first scene (0) loads at startup, while others load as needed.
 
 ![image1](./Media/ConversionToAddressables/image1.png)
 
-In the main scene (named "combined," at index 0), multiple gameObjects have the LODManager component. These components contain a list of nodes (LODTreeNode) with data on what to load, including the scene index from the Build Settings.
+In the main scene (named "combined," at index 0), multiple gameObjects have the LODManager component. These components contain a list of nodes (LODTreeNode) with data on what to load, including the scene index from the Build Profiles scene list.
 
 ![image2](./Media/ConversionToAddressables/image2.png)
 
@@ -87,7 +87,7 @@ The scene is now addressable with a specific address, the scene GUID, which can 
 
 ![image6](./Media/ConversionToAddressables/image6.png)
 
-When a scene is marked as addressable, it is automatically disabled in the Build Settings. The build settings should now look like this:
+When a scene is marked as addressable, it is automatically disabled in the Build Profiles scene list. The scene list should now look like this:
 
 ![image7](./Media/ConversionToAddressables/image7.png)
 

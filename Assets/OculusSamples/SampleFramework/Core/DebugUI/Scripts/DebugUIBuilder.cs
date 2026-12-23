@@ -90,7 +90,7 @@ public class DebugUIBuilder : MonoBehaviour
     // AssetStreaming Sample: use localPosition as reference point
     menuOffset = transform.localPosition; // transform.position; // TODO: this is unpredictable/busted
     gameObject.SetActive(false);
-    rig = FindObjectOfType<OVRCameraRig>();
+    rig = FindFirstObjectByType<OVRCameraRig>();
     for (int i = 0; i < toEnable.Count; ++i)
     {
       toEnable[i].SetActive(false);
@@ -113,7 +113,7 @@ public class DebugUIBuilder : MonoBehaviour
       GameObject.Instantiate(uiHelpersToInstantiate);
     }
 
-    lp = FindObjectOfType<LaserPointer>();
+    lp = FindFirstObjectByType<LaserPointer>();
     if (!lp)
     {
       Debug.LogError("Debug UI requires use of a LaserPointer and will not function without it. Add one to your scene, or assign the UIHelpers prefab to the DebugUIBuilder in the inspector.");

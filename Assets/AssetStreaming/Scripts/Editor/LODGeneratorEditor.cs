@@ -912,10 +912,12 @@ public class LODGeneratorEditor : Editor
     }
 
     // Make all objects static.
+    // NavigationStatic and OffMeshLinkGeneration are deprecated since Unity 6.3 (navmesh sources are now selected
+    // with NavMeshBuildMarkup) and the streamed LOD scenes don't use a navmesh, so they are not set.
     private void MakeStatic(GameObject go)
     {
-        GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.NavigationStatic | StaticEditorFlags.OccludeeStatic | 
-            StaticEditorFlags.OccluderStatic | StaticEditorFlags.OffMeshLinkGeneration | StaticEditorFlags.ReflectionProbeStatic);
+        GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.ContributeGI | StaticEditorFlags.OccludeeStatic |
+            StaticEditorFlags.OccluderStatic | StaticEditorFlags.ReflectionProbeStatic);
         for(int i = 0; i < go.transform.childCount; ++i)
         {
             MakeStatic(go.transform.GetChild(i).gameObject);

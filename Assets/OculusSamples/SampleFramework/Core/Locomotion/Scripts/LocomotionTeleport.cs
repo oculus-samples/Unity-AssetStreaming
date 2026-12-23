@@ -421,6 +421,17 @@ public class LocomotionTeleport : MonoBehaviour
 	public virtual void OnDisable ()
 	{
 		StopAllCoroutines();
+		// If teleport is disabled mid-aim (e.g. switching locomotion type from the debug menu), end the aim so the aim
+		// visuals and the destination are hidden, and clear the intention so the next aim starts from a clean state.
+		if (CurrentState == States.Aim && ExitStateAim != null)
+		{
+			ExitStateAim();
+		}
+		if (_teleportDestination != null)
+		{
+			_teleportDestination.gameObject.SetActive(false);
+		}
+		CurrentIntention = TeleportIntentions.None;
 	}
 
 	/// <summary>

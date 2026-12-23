@@ -31,6 +31,10 @@ MonoBehaviour:
     ShowSectionInContext: 0
     ShowSectionAsChild: 0
     HideTitle: 0
+  - SectionTitle: Controls
+    ShowSectionInContext: 1
+    ShowSectionAsChild: 0
+    HideTitle: 0
   - SectionTitle: Dependencies
     ShowSectionInContext: 1
     ShowSectionAsChild: 0
@@ -49,5 +53,9 @@ MonoBehaviour:
     HideTitle: 0
   - SectionTitle: Contribution
     ShowSectionInContext: 0
+    ShowSectionAsChild: 0
+    HideTitle: 0
+  - SectionTitle: Changelog
+    ShowSectionInContext: 1
     ShowSectionAsChild: 0
     HideTitle: 0
