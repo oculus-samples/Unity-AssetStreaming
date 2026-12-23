@@ -42,6 +42,11 @@ public class UserInput : MonoBehaviour
 
     public void Start()
     {
+#if UNITY_ANDROID && !UNITY_EDITOR
+        // Sorting nearby opaque geometry first reduces hidden work on the Quest GPU.
+        if (Camera.main is Camera camera)
+            camera.opaqueSortMode = UnityEngine.Rendering.OpaqueSortMode.FrontToBack;
+#endif
         lc = FindFirstObjectByType<LocomotionController>();
         SetupNodeTeleport();
         

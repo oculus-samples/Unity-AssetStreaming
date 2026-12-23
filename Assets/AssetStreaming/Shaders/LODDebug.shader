@@ -1,94 +1,105 @@
-﻿Shader "LOD Debug" {
-    Properties{
+Shader "LOD Debug"
+{
+    Properties
+    {
         _MainTex("Main Texture (RGBA)", 2D) = "white" {}
         _LODState("LOD State", Float) = 0.0
     }
+    SubShader
+    {
+        Tags { "RenderPipeline" = "UniversalPipeline" "RenderType" = "Opaque" "Queue" = "Geometry" }
+        LOD 100
+        Pass
+        {
+            Name "Forward"
+            Tags { "LightMode" = "UniversalForwardOnly" }
+            Cull Back
+            ZWrite On
+            HLSLPROGRAM
+            #pragma target 3.5
+            #pragma vertex Vert
+            #pragma fragment Frag
+            #pragma multi_compile_instancing
+            #pragma multi_compile _ LIGHTMAP_ON
+            #pragma multi_compile _ BATCHED_LIGHTMAP
 
-        SubShader{
-            Tags {  "RenderType" = "Opaque" "Queue" = "Geometry" }
-            LOD 100
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/EntityLighting.hlsl"
+            #if defined(BATCHED_LIGHTMAP) && !defined(LIGHTMAP_ON)
+            TEXTURE2D_ARRAY(BatchedLightmap);
+            SAMPLER(samplerBatchedLightmap);
+            // The BiRP combine path sampled this array with the engine lightmap decode vector.
+            float4 unity_Lightmap_HDR;
+            #endif
 
-            Pass {
-                Cull Back
-                Zwrite On
-                Lighting Off
-
-                CGPROGRAM
-                #pragma vertex vert
-                #pragma fragment frag
-                #pragma fragmentoption ARB_precision_hint_fastest
-                #pragma multi_compile_fwdbase
-                #pragma multi_compile_fog
-                #pragma multi_compile _ BATCHED_LIGHTMAP
-
-                #include "UnityCG.cginc"	// --> /Applications/Unity/Unity.app/Contents/CGIncludes/UnityCG.cginc
-
-                sampler2D _MainTex;
-                float4 _MainTex_ST;
-                uniform fixed4 _TimeOfDayWorldTint;
-                // TF_BEGIN
-                UNITY_DECLARE_TEX2DARRAY(BatchedLightmap);
-                float4 BatchedLightmap_ST;
-                float _LODState;
-                // TF_END
-
-                struct vertInput {
-                    float4 vertex	: POSITION;
-                    float2 texcoord	: TEXCOORD0;
-    #ifdef LIGHTMAP_ON
-                    float2 texcoord1: TEXCOORD1;
-    #elif BATCHED_LIGHTMAP
-                    float3 texcoord1: TEXCOORD1;
-    #endif
-                };
-
-                struct v2f {
-                    float4 pos : SV_POSITION;
-                    half2 uv : TEXCOORD0;
-    #ifdef LIGHTMAP_ON
-                    half2 lmap : TEXCOORD1;
-    #elif BATCHED_LIGHTMAP
-                    half3 lmap : TEXCOORD7;
-    #endif		
-                    UNITY_FOG_COORDS(2)
-                };
-
-                v2f vert(vertInput v) {
-                    v2f o;
-                    o.pos = UnityObjectToClipPos(v.vertex);
-                    o.uv = TRANSFORM_TEX(v.texcoord, _MainTex);
-                    UNITY_TRANSFER_FOG(o, o.pos);
-    #ifdef LIGHTMAP_ON
-                    o.lmap = (v.texcoord1.xy * unity_LightmapST.xy) + unity_LightmapST.zw;
-    #elif BATCHED_LIGHTMAP
-                    o.lmap = v.texcoord1;
-    #endif		
-                    return o;
-                }
-
-                inline fixed4 DecodeLightmapRGBA(fixed4 color) {
-                    return 2.0 * color;
-                }
-
-            fixed4 frag(v2f i) : COLOR {
-                fixed4 col = fixed4(0.5, 1, 0.5, 1); // LOD0
-                if(_LODState == 1.0f) // LOD1
-                    col = fixed4(0.5, 0.5, 1, 1);
-                else if (_LODState == 2.0f) // LOD2
-                    col = fixed4(1, 0.5, 0.5, 1);
-                else if (_LODState == 3.0f) // Loading
-                    col = fixed4(1, 1, 1, 1);
-
-#ifdef LIGHTMAP_ON
-                col.rgb *= DecodeLightmap(UNITY_SAMPLE_TEX2D(unity_Lightmap, i.lmap));
-#elif BATCHED_LIGHTMAP
-                col.rgb *= DecodeLightmap(UNITY_SAMPLE_TEX2DARRAY(BatchedLightmap, i.lmap));
-#endif
-                return col;
+            half3 ReadLightmap(float3 uv)
+            {
+                const half4 urpDecode = half4(LIGHTMAP_HDR_MULTIPLIER, LIGHTMAP_HDR_EXPONENT, 0.0h, 0.0h);
+            #if defined(LIGHTMAP_ON)
+                half4 encoded = SAMPLE_TEXTURE2D(unity_Lightmap, samplerunity_Lightmap, uv.xy);
+                return DecodeLightmap(encoded, urpDecode);
+            #elif defined(BATCHED_LIGHTMAP)
+                half4 encoded = SAMPLE_TEXTURE2D_ARRAY(BatchedLightmap, samplerBatchedLightmap, uv.xy, uv.z);
+                // SRP can omit the built-in vector. Fall back to URP's matching target encoding in that case.
+                half4 decode = unity_Lightmap_HDR.x > 0.0 ? half4(unity_Lightmap_HDR) : urpDecode;
+                return DecodeLightmap(encoded, decode);
+            #else
+                return 1.0h;
+            #endif
             }
-            ENDCG
+
+
+            CBUFFER_START(UnityPerMaterial)
+                float _LODState;
+            CBUFFER_END
+
+            struct Attributes
+            {
+                float3 positionOS : POSITION;
+                float2 uv : TEXCOORD0;
+                float3 lightmapUV : TEXCOORD1; // The combined mesh stores the array slice in z.
+                UNITY_VERTEX_INPUT_INSTANCE_ID
+            };
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                float3 lightmapUV : TEXCOORD1;
+
+
+                UNITY_VERTEX_OUTPUT_STEREO
+            };
+
+            Varyings Vert(Attributes input)
+            {
+                Varyings output = (Varyings)0;
+                UNITY_SETUP_INSTANCE_ID(input);
+                UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(output);
+                VertexPositionInputs position = GetVertexPositionInputs(input.positionOS);
+                output.positionCS = position.positionCS;
+
+                output.uv = input.uv;
+            #if defined(LIGHTMAP_ON)
+                output.lightmapUV.xy = input.lightmapUV.xy * unity_LightmapST.xy + unity_LightmapST.zw;
+            #elif defined(BATCHED_LIGHTMAP)
+                output.lightmapUV = input.lightmapUV;
+            #endif
+                return output;
+            }
+
+            half4 Frag(Varyings input) : SV_Target
+            {
+                UNITY_SETUP_STEREO_EYE_INDEX_POST_VERTEX(input);
+                half4 color = half4(0.5h, 1.0h, 0.5h, 1.0h); // LOD0
+                if (_LODState == 1.0) color = half4(0.5h, 0.5h, 1.0h, 1.0h);
+                else if (_LODState == 2.0) color = half4(1.0h, 0.5h, 0.5h, 1.0h);
+                else if (_LODState == 3.0) color = 1.0h; // Loading
+                color.rgb *= ReadLightmap(input.lightmapUV);
+
+                return color;
+            }
+            ENDHLSL
         }
+
     }
 }
-
-

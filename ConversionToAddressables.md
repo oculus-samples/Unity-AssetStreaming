@@ -4,7 +4,7 @@
 
 This document outlines the process of converting this project to use addressables. Addressables help manage assets, memory, and iteration time. Learn more about how they improve [iteration time](https://developers.meta.com/horizon/documentation/unity/po-unity-iteration/).
 
-For more information on Unity Addressables, refer to their [documentation](https://docs.unity3d.com/Packages/com.unity.addressables@1.18/manual/index.html).
+For more information, see the [Addressables 2.9 documentation](https://docs.unity3d.com/Packages/com.unity.addressables@2.9/manual/index.html). This project's active Addressables profile uses local content. After changing the render pipeline, shaders, or streamed materials, clean and rebuild the Addressables player content for the target platform before building the player. Keep the catalog and bundles from the same build; Built-in Render Pipeline bundles are not interchangeable with URP bundles.
 
 ## Initial Non-Addressables Setup
 

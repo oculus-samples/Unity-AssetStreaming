@@ -21,10 +21,15 @@ MonoBehaviour:
     document outlines the process of converting this project to use addressables.
     Addressables help manage assets, memory, and iteration time. Learn more about
     how they improve [iteration time](https://developers.meta.com/horizon/documentation/unity/po-unity-iteration/).\n\nFor
-    more information on Unity Addressables, refer to their [documentation](https://docs.unity3d.com/Packages/com.unity.addressables@1.18/manual/index.html).\n\n##
-    Initial Non-Addressables Setup\n\nIn the project, each LOD (level of detail)
-    chunk is a scene added to the scene list in **File > Build Profiles**, each with
-    a scene index. The first scene (0) loads at startup, while others load as needed.\n\n![image1](./Media/ConversionToAddressables/image1.png)\n\nIn
+    more information, see the [Addressables 2.9 documentation](https://docs.unity3d.com/Packages/com.unity.addressables@2.9/manual/index.html).
+    This project's active Addressables profile uses local content. After changing
+    the render pipeline, shaders, or streamed materials, clean and rebuild the Addressables
+    player content for the target platform before building the player. Keep the catalog
+    and bundles from the same build; Built-in Render Pipeline bundles are not interchangeable
+    with URP bundles.\n\n## Initial Non-Addressables Setup\n\nIn the project, each
+    LOD (level of detail) chunk is a scene added to the scene list in **File > Build
+    Profiles**, each with a scene index. The first scene (0) loads at startup, while
+    others load as needed.\n\n![image1](./Media/ConversionToAddressables/image1.png)\n\nIn
     the main scene (named \"combined,\" at index 0), multiple gameObjects have the
     LODManager component. These components contain a list of nodes (LODTreeNode)
     with data on what to load, including the scene index from the Build Profiles

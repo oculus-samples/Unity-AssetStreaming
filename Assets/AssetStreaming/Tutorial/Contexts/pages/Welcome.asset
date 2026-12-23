@@ -27,19 +27,22 @@ MonoBehaviour:
     memory management. It efficiently loads assets without overwhelming system resources.\n\nBuilt
     with the <a href=\"https://unity.com/\">Unity engine</a> and Unity's Addressables
     system, the project demonstrates practical asset streaming for open-world environments.
-    It provides tools and methods for efficient resource management.\n\n\n## Controls\n\n|
-    Input | Action |\n| --- | --- |\n| Y (left controller) | Open or close the debug
-    menu |\n| B (right controller) or Menu (left controller) | Switch locomotion
-    type: Teleport \u2192 Walk \u2192 Free |\n| A (right controller), Teleport mode
-    | Hold to aim, release to teleport |\n| A (right controller), pointing at the
-    debug menu | Click |\n| Left thumbstick | Move (Walk and Free modes), snap turn
-    45\xB0 (Teleport mode) |\n| Right thumbstick | Snap turn 45\xB0 |\n\nThe debug
-    menu lets you switch the locomotion type, toggle the LOD debug view (colors objects
-    by LOD level), toggle the benchmark (walks a fixed path), force a LOD level,
-    and freeze LOD levels.\n\n\n## Dependencies\n\nThis project uses the following
+    It uses the Universal Render Pipeline (URP) in Forward mode with Render Graph.
+    On Quest, the default quality tier uses 4\xD7 MSAA with HDR disabled.\n\n\n##
+    Controls\n\n| Input | Action |\n| --- | --- |\n| Y (left controller) | Open or
+    close the debug menu |\n| B (right controller) or Menu (left controller) | Switch
+    locomotion type: Teleport \u2192 Walk \u2192 Free |\n| A (right controller),
+    Teleport mode | Hold to aim, release to teleport |\n| A (right controller), pointing
+    at the debug menu | Click |\n| Left thumbstick | Move (Walk and Free modes),
+    snap turn 45\xB0 (Teleport mode) |\n| Right thumbstick | Snap turn 45\xB0 |\n\nThe
+    debug menu lets you switch the locomotion type, toggle the LOD debug view (colors
+    objects by LOD level), toggle the benchmark (walks a fixed path), force a LOD
+    level, and freeze LOD levels.\n\n\n## Dependencies\n\nThis project uses the following
     plugins and software:\n\n- <a href=\"https://unity.com/download\">Unity</a> 6000.3.13f1
-    or newer.\n- Unity Addressables System.\n- <a href=\"https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845\">Meta
-    XR SDK</a> v207 (Meta XR Core SDK and Meta XR Platform SDK).\n- <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started/\">Meta
+    or newer.\n- Unity Addressables 2.9.1.\n- Universal Render Pipeline 17.3.0.\n-
+    <a href=\"https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845\">Meta
+    XR SDK</a>:\n   - Meta XR Core SDK 207.0.1\n   - Meta XR Platform SDK 207.0.0\n-
+    <a href=\"https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started/\">Meta
     XR Simulator</a> (optional, for testing without a headset). It is now a standalone
     application, so no Unity package is required.\n- <a href=\"https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017\">Mesh
     Baker</a> (recommended for LOD generation; not included due to licensing).\n\nAlternative

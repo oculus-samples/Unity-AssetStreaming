@@ -8,19 +8,17 @@ This codebase serves as a reference and template for implementing asset streamin
 
 This project showcases advanced asset streaming techniques, including world loading optimization and memory management. It efficiently loads assets without overwhelming system resources.
 
-Built with the [Unity engine](https://unity.com/) and Unity's Addressables system, the project demonstrates practical asset streaming for open-world environments. It provides tools and methods for efficient resource management.
+Built with the [Unity engine](https://unity.com/) and Unity's Addressables system, the project demonstrates practical asset streaming for open-world environments. It uses the Universal Render Pipeline (URP) in Forward mode with Render Graph. On Quest, the default quality tier uses 4× MSAA with HDR disabled.
 
 ## How to Run the Project in Unity
 
 1. Use *Unity 6000.3.13f1* or newer.
 2. Load the [Assets/AssetStreaming/Scenes/Startup](Assets/AssetStreaming/Scenes/Startup.unity) scene.
-3. To build to a device, follow these steps:
-   - Build the Addressables assets from Window->Asset Management->Addressables->Groups.
-   - Use **File > Build Profiles** to build the APK.
-   - Alternatively, use the **AssetStreaming** menu for automated builds:
-     - **Build Addressables and Apk**: Build both Addressables and APK.
-     - **Build Addressables only**: Build only the Addressables.
-     - **Build Apk only**: Build only the APK (useful when only changing code).
+3. Select Android in **File > Build Profiles**.
+4. Open **Window > Asset Management > Addressables > Groups** and select **Build > Clean Build > All** if the render pipeline, shaders, or streamed materials changed.
+5. Use **AssetStreaming > Build Addressables and Apk**, or build Addressables with **Default Build Script** and then build the APK from **File > Build Profiles**.
+
+Use **AssetStreaming > Build Apk only** only when the current catalog and bundles already match the project and platform. Do not mix Built-in Render Pipeline bundles with a URP player.
 
 ## Controls
 
@@ -40,8 +38,11 @@ The debug menu lets you switch the locomotion type, toggle the LOD debug view (c
 This project uses the following plugins and software:
 
 - [Unity](https://unity.com/download) 6000.3.13f1 or newer.
-- Unity Addressables System.
-- [Meta XR SDK](https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845) v207 (Meta XR Core SDK and Meta XR Platform SDK).
+- Unity Addressables 2.9.1.
+- Universal Render Pipeline 17.3.0.
+- [Meta XR SDK](https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845):
+   - Meta XR Core SDK 207.0.1
+   - Meta XR Platform SDK 207.0.0
 - [Meta XR Simulator](https://developers.meta.com/horizon/documentation/unity/xrsim-getting-started/) (optional, for testing without a headset). It is now a standalone application, so no Unity package is required.
 - [Mesh Baker](https://assetstore.unity.com/packages/tools/modeling/mesh-baker-5017) (recommended for LOD generation; not included due to licensing).
 

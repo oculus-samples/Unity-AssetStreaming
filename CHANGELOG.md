@@ -1,6 +1,13 @@
 # Changelog
 All notable changes to this project will be documented in this file.
 
+## 12/18/2026
+### Update
+- Migrate the showcase to Universal Render Pipeline 17.3.0 with Forward rendering and Render Graph.
+- Port the terrain, water, effects, and LOD debug shaders to URP.
+- Sort opaque geometry front to back on Quest to reduce GPU work and improve frame pacing.
+- Rebuild the Addressables catalog and bundles before building a player with the new pipeline.
+
 ## 10/16/2026
 ### Update
 Update to Unity 6000.3.13f1
